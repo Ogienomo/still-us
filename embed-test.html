@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>test</title></head><body>
+<div id="out">running</div>
+<script>
+const ids=['a3hl3s9Vz4g','OoEr8BSsrxg','dHyxWLsWbNk','R99bcPVCytQ','sxpM1d1wxes','ab9dtAuosMw','F5VeWTRE2BY'];
+const res={};ids.forEach(i=>{const d=document.createElement('div');d.id='p_'+i;document.body.appendChild(d);res[i]='pending'});
+function report(){document.getElementById('out').textContent=JSON.stringify(res)}
+window.onYouTubeIframeAPIReady=()=>{ids.forEach(i=>{new YT.Player('p_'+i,{width:200,height:113,videoId:i,playerVars:{playsinline:1,mute:1},events:{
+ onReady:e=>{res[i]='ready';e.target.mute();e.target.playVideo();report();setTimeout(()=>{res[i]='state'+e.target.getPlayerState()+' dur'+Math.round(e.target.getDuration());report()},7000)},
+ onError:e=>{res[i]='error'+e.data;report()}}})})};
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+</script></body></html>
