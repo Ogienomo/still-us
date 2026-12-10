@@ -44,12 +44,12 @@ button{min-height:52px;padding:0 22px;border-radius:999px;border:1px solid #5a33
 </main>
 <script>
 {
-const PAGE="chapter-one.html",SALT="Nn0FVWwDSUqJVc1gbpn4Ew==",ITER=310000;
+const PAGE="chapter-one.html",SALT="K+KHG6bs8AMPtEfb65Nvfw==",ITER=310000;
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64e=u=>btoa(String.fromCharCode(...u));
 const wrap=document.getElementById('wrap'),f=document.getElementById('f'),code=document.getElementById('code'),msg=document.getElementById('msg');
 async function derive(c){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64d(SALT),iterations:ITER,hash:'SHA-256'},km,256))}
 async function openPage(raw){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const r=await fetch('enc/'+PAGE+'.enc',{cache:'no-cache'});const b=new Uint8Array(await r.arrayBuffer());return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)))}
-function show(html,auto){const inj='<script>window.__autoOpen='+auto+';<\/script><script src="loader.js"><\/script>';document.open();document.write(html.replace(/<head>/i,'<head>'+inj));document.close()}
+function show(html,auto){const inj='<script>window.__autoOpen='+auto+';<\/script><script src="loader.js?v=3"><\/script>';document.open();document.write(html.replace(/<head>/i,'<head>'+inj));document.close()}
 let busy=false;
 f.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const c=code.value.replace(/\D/g,'');if(c.length<4){msg.textContent='Four digits, my love.';return}
   busy=true;msg.textContent='Opening…';

@@ -20,6 +20,7 @@
   var q=[],active=0;
   function pump(){while(active<4&&q.length){var el=q.shift();if(el.classList.contains('ld'))continue;active++;window.__ensure(el).catch(function(){}).then(function(){active--;pump()})}}
   function start(){
+    document.documentElement.classList.add('lq2');
     var LQ=window.__lq||{},els=[].slice.call(document.querySelectorAll('[data-enc]'));
     var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);var t=e.target._enc||e.target;if(q.indexOf(t)<0)q.push(t);pump()}})},{rootMargin:'1400px 0px'});
     var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seen.unobserve(e.target);var t=e.target,i=q.indexOf(t);if(i>-1)q.splice(i,1);q.unshift(t);pump()}})},{rootMargin:'120px 0px'});
